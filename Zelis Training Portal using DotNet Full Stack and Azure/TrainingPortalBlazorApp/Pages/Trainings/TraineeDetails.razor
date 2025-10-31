@@ -1,0 +1,75 @@
+﻿@page "/trainee/details/{TId:int}/{eId:int}"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+
+    dl.row dt {
+        font-weight: 600;
+        margin-top: 10px;
+        color: #2c3e50;
+    }
+
+    dl.row dd {
+        margin-bottom: 10px;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    p em {
+        color: #888;
+        font-style: italic;
+    }
+</style>
+
+<h3>Trainee Details</h3>
+
+@if (trainee == null)
+{
+    <p><em>Loading.......</em></p>
+}
+else
+{
+    <div>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">Training Id</dt>
+            <dd class="col-sm-10">@trainee.TrainingId</dd>
+
+            <dt class="col-sm-2">Employee Id</dt>
+            <dd class="col-sm-10">@trainee.EmpId</dd>
+
+            <dt class="col-sm-2">Status</dt>
+            <dd class="col-sm-10">@trainee.Status</dd>
+        </dl>
+    </div>
+
+    <a href="/traineeindex/@TId">Back to List</a>
+}

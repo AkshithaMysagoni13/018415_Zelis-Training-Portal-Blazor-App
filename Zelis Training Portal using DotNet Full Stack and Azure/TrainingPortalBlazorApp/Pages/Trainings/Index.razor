@@ -1,0 +1,126 @@
+﻿@page "/trainings"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+
+    a.create-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 6px 12px;
+        background-color: #3498db;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        a.create-link:hover {
+            background-color: #1d6fa5;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 12px 15px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #3498db;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f4f6f8;
+    }
+
+    td a {
+        margin-right: 5px;
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        td a:hover {
+            color: #1d6fa5;
+            text-decoration: underline;
+        }
+
+    p em {
+        color: #888;
+        font-style: italic;
+    }
+</style>
+
+<h3>Index</h3>
+
+<p>List of all Trainings</p>
+
+@if (Trainings == null)
+{
+    <p><em>Loading.......</em></p>
+}
+else
+{
+    <a class="create-link" href="/trainings/create">Create New</a>
+    <table>
+        <thead>
+            <tr>
+                <th>TrainingId</th>
+                <th>TrainerId</th>
+                <th>TechnologyId</th>
+                <th>StartDate</th>
+                <th>EndDate</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var training in Trainings)
+            {
+                <tr>
+                    <td>@training.TrainingId</td>
+                    <td>@training.TrainerId</td>
+                    <td>@training.TechnologyId</td>
+                    <td>@training.StartDate</td>
+                    <td>@training.EndDate</td>
+                    <td>
+                        <a href="/trainings/details/@training.TrainingId">Details</a> |
+                        <a href="/trainings/edit/@training.TrainingId">Edit</a> |
+                        <a href="/trainings/delete/@training.TrainingId">Delete</a> |
+                        <a href="/trainings/bytechnology/@training.TechnologyId">ByTechnology</a> |
+                        <a href="/trainings/bytrainer/@training.TrainerId">ByTrainer</a> |
+                        <a href="/traineeindex/@training.TrainingId">Trainee</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

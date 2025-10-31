@@ -1,0 +1,104 @@
+﻿@page "/traineecreate/{TId:int}"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+
+    label {
+        font-weight: 600;
+        margin-top: 10px;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    select.form-select, input, input[type="datetime-local"], InputSelect {
+        width: 300px;
+        padding: 6px 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button.btn {
+        margin-top: 10px;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    button.btn-primary {
+        background-color: #3498db;
+        color: #fff;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        button.btn-primary:hover {
+            background-color: #1d6fa5;
+        }
+
+    .text-danger {
+        color: #e74c3c;
+        font-size: 0.9em;
+    }
+
+    p em {
+        color: #888;
+        font-style: italic;
+    }
+</style>
+
+<h3>Trainee Create</h3>
+
+@if (trainee == null || EmployeeList == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <EditForm Model="@trainee" OnValidSubmit="CreateTrainee">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <label>Training Id:</label>
+        <label>@trainee.TrainingId</label>
+
+        <label>Employee:</label>
+        <select @bind="trainee.EmpId" class="form-select">
+            <option value="">-- Select Employee --</option>
+            @foreach (var emp in EmployeeList)
+            {
+                <option value="@emp.EmpId">@emp.EmpId</option>
+            }
+        </select>
+        <ValidationMessage For="@(() => trainee.EmpId)" class="text-danger" />
+
+        <label for="Status" class="form-label">Status</label>
+        <InputSelect id="Status" @bind-Value="trainee.Status" class="form-select">
+            <option value="">-- Select Status --</option>
+            <option value="C">Completed</option>
+            <option value="N">Not Completed</option>
+        </InputSelect>
+        <ValidationMessage For="@(() => trainee.Status)" class="text-danger" />
+
+        <button class="btn btn-primary" type="submit">Create Trainee</button>
+    </EditForm>
+}

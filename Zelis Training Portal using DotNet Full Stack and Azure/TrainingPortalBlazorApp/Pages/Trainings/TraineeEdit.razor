@@ -1,0 +1,107 @@
+﻿@page "/trainee/edit/{TId:int}/{eId:int}"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+
+    label {
+        font-weight: 600;
+        margin-top: 10px;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input, InputText {
+        width: 300px;
+        padding: 6px 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button.btn {
+        margin-top: 10px;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    button.btn-primary {
+        background-color: #3498db;
+        color: #fff;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        button.btn-primary:hover {
+            background-color: #1d6fa5;
+        }
+
+    a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    .text-danger {
+        color: #e74c3c;
+        font-size: 0.9em;
+    }
+
+    p em {
+        color: #888;
+        font-style: italic;
+    }
+</style>
+
+<h3>Trainee Edit</h3>
+
+@if (trainee == null)
+{
+    <p><em>Loading.......</em></p>
+}
+else
+{
+    <EditForm Model="@trainee">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <label>Training Id:</label>
+        <label>@trainee.TrainingId</label>
+
+        <label>Employee Id:</label>
+        <label>@trainee.EmpId</label>
+
+        <label>Status:</label>
+        <InputText @bind-Value="trainee.Status" class="form-control" />
+        <ValidationMessage For="@(() => trainee.Status)" class="text-danger" />
+
+        <button class="btn btn-primary" @onclick="UpdateTrainee">Update Trainee</button>
+    </EditForm>
+
+    <a href="/traineeindex/@TId">Back to List</a>
+}

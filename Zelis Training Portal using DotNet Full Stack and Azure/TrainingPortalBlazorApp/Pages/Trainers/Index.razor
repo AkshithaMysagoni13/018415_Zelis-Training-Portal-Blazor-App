@@ -1,0 +1,114 @@
+﻿@page "/trainers"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 20px;
+    }
+
+    a.create-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        background-color: #3498db;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+
+        a.create-link:hover {
+            background-color: #217dbb;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #3498db;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    tr:hover {
+        background-color: #e8f0fe;
+    }
+
+    td a {
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease-in-out;
+    }
+
+        td a:hover {
+            color: #1d6fa5;
+            text-decoration: underline;
+        }
+</style>
+
+<h3>Trainers</h3>
+<a class="create-link" href="/trainers/create">Create New</a>
+
+@if (trainers == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Trainer Id</th>
+                <th>Name</th>
+                <th>Trainer Type</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Details</th>
+                <th>Edit</th>
+                <th>Delete</th>
+                <th>Type Filter</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var trnr in trainers)
+            {
+                <tr>
+                    <td>@trnr.TrainerId</td>
+                    <td>@trnr.TrainerName</td>
+                    <td>@trnr.TrainerType</td>
+                    <td>@trnr.Email</td>
+                    <td>@trnr.Phone</td>
+                    <td><a href="/trainers/details/@trnr.TrainerId">Details</a></td>
+                    <td><a href="/trainers/edit/@trnr.TrainerId">Edit</a></td>
+                    <td><a href="/trainers/delete/@trnr.TrainerId">Delete</a></td>
+                    <td><a href="/trainers/type/@trnr.TrainerType">Type</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

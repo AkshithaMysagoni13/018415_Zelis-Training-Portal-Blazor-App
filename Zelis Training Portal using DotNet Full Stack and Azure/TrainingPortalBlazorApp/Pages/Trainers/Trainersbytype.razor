@@ -1,0 +1,94 @@
+﻿@page "/trainers/type/{type}"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #3498db;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    tr:hover {
+        background-color: #e8f0fe;
+    }
+
+    a.back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #3498db;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s ease-in-out;
+    }
+
+        a.back-link:hover {
+            color: #1d6fa5;
+            text-decoration: underline;
+        }
+</style>
+
+<h3>Trainers by Type</h3>
+
+@if (trainers == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Trainer Id</th>
+                <th>Trainer Name</th>
+                <th>Trainer Type</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var trnr in trainers)
+            {
+                <tr>
+                    <td>@trnr.TrainerId</td>
+                    <td>@trnr.TrainerName</td>
+                    <td>@trnr.TrainerType</td>
+                    <td>@trnr.Email</td>
+                    <td>@trnr.Phone</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a class="back-link" href="/trainers">Back to List</a>
+}

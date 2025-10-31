@@ -1,0 +1,133 @@
+﻿@page "/traineeindex/{TId:int}"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 15px;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+
+    a {
+        display: inline-block;
+        margin: 5px 0;
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    th {
+        background-color: #3498db;
+        color: white;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    button.btn, .btn-primary, .btn-danger {
+        margin-top: 5px;
+        padding: 5px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-primary {
+        background-color: #3498db;
+        color: #fff;
+    }
+
+        .btn-primary:hover {
+            background-color: #1d6fa5;
+        }
+
+    .btn-danger {
+        background-color: #e74c3c;
+        color: #fff;
+    }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+    p em {
+        color: #888;
+        font-style: italic;
+    }
+</style>
+
+<h3>Trainee Index</h3>
+
+@if (Trainees == null)
+{
+    <p><em>Loading.......</em></p>
+}
+else
+{
+    <a href="/traineecreate/@TId" class="btn btn-primary">Create New</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Training Id</th>
+                <th>Employee Id</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var trainee in Trainees)
+            {
+                <tr>
+                    <td>@trainee.TrainingId</td>
+                    <td>@trainee.EmpId</td>
+                    <td>@trainee.Status</td>
+                    <td>
+                        <a href="/trainee/details/@trainee.TrainingId/@trainee.EmpId" class="btn btn-primary">Details</a>
+                        <a href="/trainee/edit/@trainee.TrainingId/@trainee.EmpId" class="btn btn-primary">Edit</a>
+                        <a href="/trainee/delete/@trainee.TrainingId/@trainee.EmpId" class="btn btn-danger">Delete</a>
+                        <a href="/trainee/byStatus/@trainee.Status/@trainee.TrainingId" class="btn btn-primary">ByStatus</a>
+                        <a href="/trainee/byemployee/@trainee.EmpId/@trainee.TrainingId" class="btn btn-primary">ByEmployee</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/trainings">Back to Training</a>
+}

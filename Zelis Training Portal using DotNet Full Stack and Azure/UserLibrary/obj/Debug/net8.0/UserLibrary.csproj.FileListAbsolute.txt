@@ -1,0 +1,14 @@
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\bin\Debug\net8.0\UserLibrary.deps.json
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\bin\Debug\net8.0\UserLibrary.runtimeconfig.json
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\bin\Debug\net8.0\UserLibrary.dll
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\bin\Debug\net8.0\UserLibrary.pdb
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.csproj.AssemblyReference.cache
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.AssemblyInfoInputs.cache
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.AssemblyInfo.cs
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.csproj.CoreCompileInputs.cache
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.dll
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\refint\UserLibrary.dll
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.pdb
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\UserLibrary.genruntimeconfig.cache
+C:\dotnet\Day10\Zelis Training Portal using DotNet Full Stack and Azure\UserLibrary\obj\Debug\net8.0\ref\UserLibrary.dll

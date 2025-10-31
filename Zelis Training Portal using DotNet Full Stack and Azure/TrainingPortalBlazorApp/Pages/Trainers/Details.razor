@@ -1,0 +1,77 @@
+﻿@page "/trainers/details/{trainerid:int}"
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9f9fb;
+        color: #333;
+        margin: 20px;
+    }
+
+    h3 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 6px;
+        margin-bottom: 20px;
+    }
+
+    .details-container {
+        max-width: 500px;
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+        display: inline-block;
+        width: 130px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-top: 10px;
+    }
+
+        label + label {
+            color: #555;
+            font-weight: normal;
+        }
+
+    br {
+        line-height: 1.8;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 20px;
+        color: #3498db;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s ease-in-out;
+    }
+
+        a:hover {
+            color: #1d6fa5;
+            text-decoration: underline;
+        }
+</style>
+
+<h3>Details</h3>
+
+<div class="details-container">
+    <label>Trainer ID: </label>
+    <label>@trainer.TrainerId</label>
+    <br />
+    <label>Name: </label>
+    <label>@trainer.TrainerName</label>
+    <br />
+    <label>Type: </label>
+    <label>@trainer.TrainerType</label>
+    <br />
+    <label>Email: </label>
+    <label>@trainer.Email</label>
+    <br />
+    <label>Phone: </label>
+    <label>@trainer.Phone</label>
+    <br />
+    <a href="/trainers">Back to list</a>
+</div>
